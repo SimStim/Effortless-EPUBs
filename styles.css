@@ -148,7 +148,7 @@ code,pre{font-family:var(--mono)}
 .brand{display:flex;align-items:center;gap:.7rem;font-family:Comfortaa,sans-serif;font-weight:700;font-size:1.02rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink);white-space:nowrap}
 .brand:hover{color:var(--ink)}
 .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--cobalt);color:var(--paper);flex:none}
-.brand-mark svg{width:22px;height:22px}
+.brand-glyph{display:block;font-family:"Noto Sans Symbols",Symbola,"Segoe UI Symbol","Apple Symbols",serif;font-size:30px;line-height:1;transform:translateY(.5px)}
 .site-nav{display:flex;align-items:center;gap:1.6rem;font-size:.78rem;letter-spacing:.02em}
 .site-nav a{text-decoration:none;color:var(--ink);opacity:.82}
 .site-nav a:hover{opacity:1;color:var(--red-deep)}
@@ -256,6 +256,12 @@ html.dark .theme-toggle .icon-sun{display:block}
   border-radius:3px 8px 8px 3px;
   border:1px solid rgba(var(--cream-rgb),.16);
 }
+.book-image{
+  position:absolute;inset:0;z-index:2;display:block;
+  width:100%;height:100%;object-fit:cover;
+  border-radius:3px 8px 8px 3px;
+  border:1px solid rgba(var(--cream-rgb),.16);
+}
 .book-cover::before{
   content:"";position:absolute;inset:13px;border:1px solid rgba(var(--cream-rgb),.24);
   border-radius:2px;pointer-events:none;
@@ -274,8 +280,12 @@ html.dark .theme-toggle .icon-sun{display:block}
   position:relative;font-family:"EB Garamond",Georgia,serif;
   font-size:1.02rem;line-height:1.35;color:rgba(var(--cream-rgb),.88);
 }
-.book-anvil{position:relative;margin:auto 0 .7rem;width:86px;color:rgba(var(--cream-rgb),.55)}
-.book-anvil svg{display:block;width:100%;height:auto}
+.book-glyph{
+  position:relative;margin:auto 0 .7rem;display:block;
+  font-family:"Noto Sans Symbols",Symbola,"Segoe UI Symbol","Apple Symbols",serif;
+  font-size:6.4rem;font-weight:400;line-height:.9;
+  color:rgba(var(--cream-rgb),.55);
+}
 .book-imprint{
   position:relative;display:flex;justify-content:space-between;align-items:flex-end;
   font-family:Comfortaa,sans-serif;font-size:.5rem;font-weight:700;
