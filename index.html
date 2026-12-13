@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effortless EPUBs — a working manual for Lea, the EPUB Anvil</title>
+<meta name="description" content="Effortless EPUBs is the working manual for Lea, the EPUB Anvil: a compiler that turns plain text and XML into validated, linked, reproducible EPUB 3.3 books. Written for small publishers.">
+<meta name="author" content="Eduard Pech, Idoru Toei">
+<link rel="canonical" href="https://effortless-epubs.top/">
+<meta name="theme-color" content="#fdfbf6">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="Effortless EPUBs">
+<meta property="og:title" content="Effortless EPUBs — a working manual for Lea, the EPUB Anvil">
+<meta property="og:description" content="A compiler, validator, and normalizer for EPUB. One command turns plain text and XML into a valid book — links resolved, metadata generated, production log included.">
+<meta property="og:url" content="https://effortless-epubs.top/">
+<meta name="twitter:card" content="summary">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23416392'/%3E%3Cpath d='M8 15h23l11 4-11 4H8z' fill='%23f0e4d2'/%3E%3Cpath d='M18 23v6h-4l-4 6h11v3H13v3h22v-3H24v-3h11l-4-6h-4v-6z' fill='%23f0e4d2'/%3E%3Cpath d='M8 15h23l11 4-11 4H8z' fill='none' stroke='%23e44c9a' stroke-width='2'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;700&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Book",
+  "name": "Effortless EPUBs",
+  "url": "https://effortless-epubs.top/",
+  "inLanguage": "en",
+  "bookFormat": "https://schema.org/EBook",
+  "description": "The working manual for Lea, the EPUB Anvil: a compiler that turns plain text and XML into validated, linked, reproducible EPUB 3.3 books.",
+  "author": [
+    { "@type": "Person", "name": "Eduard Pech" },
+    { "@type": "Person", "name": "Idoru Toei" }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Logophilia",
+    "url": "https://logophilia.eu"
+  }
+}
+</script>
+
+<script>
+(function () {
+  var dark = false;
+  try {
+    var stored = localStorage.getItem("appearance");
+    dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch (error) {
+    dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  if (dark) document.documentElement.classList.add("dark");
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.setAttribute("content", dark ? "#1b2a40" : "#fdfbf6");
+})();
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+          <path d="M7 14h24l12 4.5L31 23H7z"/>
+          <path d="M18 23v6.5h-4.5L9 37h12v3H12v3h24v-3H24v-3h12l-4.5-7.5H27V23"/>
+        </svg>
+      </span>
+      <span class="brand-text">Effortless EPUBs</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#the-book">The book</a>
+      <a href="#why-lea">Why Lea</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#inside">Contents</a>
+      <a href="#licensing">Licensing</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark appearance" title="Switch to dark appearance">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg>
+      </button>
+      <a class="nav-cta" href="#get">Get the book</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">A working manual for Lea, the EPUB Anvil</p>
+        <h1>Effortless<br><span class="accent">EPUBs</span></h1>
+        <p class="tagline">Books assembled like software.</p>
+        <p class="lede">A calm, technical guide to producing validated EPUBs from plain text — written for small publishers who would rather maintain a catalogue than fight a file format.</p>
+        <p class="sub">Lea turns XML definitions, chapters, styles, and images into an EPUB 3.3 book: links resolved, metadata generated, output checked, and a production log to prove it.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/SimStim/Lea">
+            Explore Lea on GitHub
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#the-book">About the book</a>
+        </div>
+        <p class="hero-note">Clone it, contribute, and build as many EPUBs as you like. An annual licence is needed only when you publish them. <a href="#licensing">How licensing works</a>.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="book">
+          <div class="book-cover">
+            <span class="book-kicker">Logophilia · Technical</span>
+            <span class="book-title"><span>Effortless</span><span>EPUBs</span></span>
+            <span class="book-rule"></span>
+            <span class="book-sub">Building books with<br>Lea, the EPUB Anvil</span>
+            <span class="book-anvil">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                <path d="M7 14h24l12 4.5L31 23H7z"/>
+                <path d="M18 23v6.5h-4.5L9 37h12v3H12v3h24v-3H24v-3h12l-4.5-7.5H27V23"/>
+              </svg>
+            </span>
+            <span class="book-imprint"><span>A compiler for books</span><span>lphi.top</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="the-book">
+    <div class="wrap statement-grid">
+      <div>
+        <p class="section-label">The book</p>
+        <h2>Not a secret formula. A reproducible pipeline.</h2>
+      </div>
+      <div class="statement-copy">
+        <p>Effortless EPUBs is not a book about writing. It is a book about shipping: how a manuscript becomes a valid EPUB that bookstores accept, without a ritual of manual fixes every time.</p>
+        <p>Lea is a compiler, validator, and normalizer. You describe the book in XML, keep the text in ordinary files, and run one command. Lea builds the package document, resolves internal links, validates what it can, and hands the result to EPUBCheck. Editorial work stays where it belongs — in Sigil, in your word processor, in the hands of an editor.</p>
+        <p>This book is the manual for that process. It covers every tag, every script, and every template, then walks through real production work: series, anthologies, cover placement, author biographies, troubleshooting, and the mistakes that cost the most time.</p>
+        <blockquote>
+          “Lea is not trying to be a full EPUB authoring environment, a semantic curator, or a replacement for Sigil’s editorial layer. Lea is a compiler, validator, and normalizer.”
+          <footer>— <cite>from the Lea README</cite></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="why-lea">
+    <div class="wrap">
+      <p class="section-label">Why publishers use Lea</p>
+      <h2>Four things that stop being chores.</h2>
+      <p class="section-intro">The repetitive parts of ebook production are exactly the parts a compiler should own. These are the four the book returns to most often.</p>
+
+      <div class="feature-grid">
+        <article class="feature">
+          <div class="feature-head">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l2.6-2.6a4.5 4.5 0 0 0-6.4-6.4L11.4 6.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-2.6 2.6a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>
+            </span>
+            <span class="feature-number">01</span>
+          </div>
+          <h3>Links that resolve themselves</h3>
+          <p>Cross-references are the soul of non-fiction. Lea resolves internal links at build time — by document title, title-by-author, or a named anchor. A destination that does not exist is a fatal error, not a dead link in the finished book.</p>
+          <div class="code">
+<pre><span class="tag">&lt;lea:target&gt;</span>Paul<span class="tag">&lt;/lea:target&gt;</span>
+<span class="tag">&lt;lea:link&gt;</span>Paul<span class="tag">&lt;/lea:link&gt;</span></pre>
+          </div>
+          <p class="result">DuneByFrankHerbert.xhtml#lea-tgt-paul</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-head">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H11l2 2h4.5A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5z"/><path d="M8 13.5l2.5 2.5L16 10.5"/></svg>
+            </span>
+            <span class="feature-number">02</span>
+          </div>
+          <h3>Metadata generated and checked</h3>
+          <p>The package document is generated, not babysat. Titles, authors, identifiers, series, rights, contact, manifest, and spine all come from the source. ISBNs are checksum-validated; creators are deduplicated; incomplete series data is ignored rather than guessed at.</p>
+          <div class="code">
+<pre><span class="tag">&lt;lea:isbn&gt;</span>978-3-9823160-0-3<span class="tag">&lt;/lea:isbn&gt;</span>
+<span class="tag">&lt;lea:collection</span> <span class="attr">type</span>=<span class="str">"series"</span> <span class="attr">position</span>=<span class="str">"27"</span>
+  <span class="attr">issn</span>=<span class="str">"2806-4240"</span><span class="tag">&gt;</span>The Pitch Science Fiction
+<span class="tag">&lt;/lea:collection&gt;</span></pre>
+          </div>
+          <p class="result">dc:identifier · belongs-to-collection · dcterms:isPartOf</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-head">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.5 7.5 12 12l8.5-4.5z"/><path d="M3.5 12 12 16.5 20.5 12"/><path d="M3.5 16.5 12 21l8.5-4.5"/></svg>
+            </span>
+            <span class="feature-number">03</span>
+          </div>
+          <h3>Reusable blocks, across books</h3>
+          <p>Colophons, dedications, recurring notices: write them once in a block file and include them wherever they belong. Blocks are resolved between script passes, so a block can contain a script and a script can generate a block.</p>
+          <div class="code">
+<pre><span class="tag">&lt;lea:block&gt;</span>colophon.xhtml<span class="tag">&lt;/lea:block&gt;</span></pre>
+          </div>
+          <p class="result">the block’s XML is imported in place</p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-head">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="m7 9 2.5 2.5L7 14"/><path d="M12.5 14H17"/></svg>
+            </span>
+            <span class="feature-number">04</span>
+          </div>
+          <h3>A small scripting engine</h3>
+          <p>Built-in programs generate the repetitive parts from the book’s own data: a linked table of contents, an alphabetized one, rights colophons, blurb chapters, author biographies, and linked or unlinked images. An unknown script is reported, never silently ignored.</p>
+          <div class="code">
+<pre><span class="tag">&lt;lea:script&gt;</span>toc<span class="tag">&lt;/lea:script&gt;</span></pre>
+          </div>
+          <p class="result">toc · toc plain · colophon · blurbs · list authors · image</p>
+        </article>
+      </div>
+
+      <div class="also">
+        <h3>Also handled at build time</h3>
+        <ul>
+          <li><strong>EPUBCheck on demand.</strong> <code>check-epub</code> validates the result; <code>check-urls</code> verifies external links while compiling.</li>
+          <li><strong>A log inside every book.</strong> <code>META-INF/lea-log.txt</code> records Lea’s messages and the EPUBCheck report.</li>
+          <li><strong>Fatal is not severe.</strong> Fatal stops the build. Severe produces an EPUB explicitly marked as not for publication — so a mistake cannot slip out quietly.</li>
+          <li><strong>EPUB 3.3, EPUB 2 manners.</strong> Modern output with both <code>nav.xhtml</code> and <code>toc.ncx</code> navigation.</li>
+          <li><strong>Cover, figures, fonts.</strong> Automatic cover page from <code>lea:cover</code>; captions double as alt text; embedded fonts and stylesheets supported.</li>
+          <li><strong>The root guarantee.</strong> A structural tag in the wrong place is reported, removed, and the build marked not publishable. No silent omissions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section workflow" id="workflow">
+    <div class="wrap">
+      <p class="section-label">The workflow</p>
+      <h2>Plain files in. A valid EPUB out.</h2>
+      <p class="section-intro">Lea expects a project folder, not a database. Everything that defines the book is readable, diffable, and yours.</p>
+
+      <div class="workflow-grid">
+        <ol class="steps">
+          <li>
+            <span class="step-number">01</span>
+            <div>
+              <h3>Install the compiler</h3>
+              <p>PHP 8.5 or newer with <code>dom</code>, <code>mbstring</code>, <code>zip</code>, and <code>curl</code>. Clone the repository and run <code>composer install</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <div>
+              <h3>Arrange the source</h3>
+              <p>The ebook definition, text files, blocks, styles, images, and fonts live under <code>arx/</code>. Compiled EPUBs land in <code>arx/epubs/</code>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <div>
+              <h3>Compile and validate</h3>
+              <p>Run <code>php lea.php lea.xml check-epub</code>. Add <code>check-urls</code> to verify external destinations as well.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number">04</span>
+            <div>
+              <h3>Inspect, then publish</h3>
+              <p>Open the result in Sigil for editorial polish. Read the production log. When the log is clean, the file is ready for the store.</p>
+            </div>
+          </li>
+        </ol>
+
+        <figure class="terminal">
+          <div class="terminal-bar" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <em>~/Lea</em>
+          </div>
+          <pre id="terminal-code"><code><span class="com"># compile the book and run EPUBCheck</span>
+php lea.php lea.xml check-epub
+
+<span class="com"># also verify external URLs</span>
+php lea.php lea.xml check-epub check-urls</code></pre>
+          <button class="copy" type="button" hidden aria-label="Copy command" aria-live="polite" data-copy="php lea.php lea.xml check-epub">Copy</button>
+        </figure>
+      </div>
+
+      <div class="proof">
+        <div class="stat"><strong>3,000+</strong><span>pages</span></div>
+        <div class="stat"><strong>700k+</strong><span>words</span></div>
+        <div class="stat"><strong>200+</strong><span>illustrations</span></div>
+        <p><em>The Pitch Science Fiction 2026</em>, a complete omnibus produced with Lea, was compiled in a fraction of a second.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="inside">
+    <div class="wrap">
+      <p class="section-label">Inside the book</p>
+      <h2>Six parts. One complete reference.</h2>
+      <p class="section-intro">The book is documentation first: contracts, examples, failure modes, and recipes. It assumes you are comfortable with XML and a terminal — not that you have a design department.</p>
+
+      <ol class="toc">
+        <li>
+          <span class="toc-number">01</span>
+          <div>
+            <h3>Getting Started</h3>
+            <p>Installation, the <code>arx</code> layout, and a first build that passes EPUBCheck.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc-number">02</span>
+          <div>
+            <h3>Reference</h3>
+            <p>Every namespace tag, script, and template — purpose, contract, example, and what happens when it is wrong.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc-number">03</span>
+          <div>
+            <h3>Recipes</h3>
+            <p>Task-oriented guides: tables of contents, author biography chapters, cover placement, and more.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc-number">04</span>
+          <div>
+            <h3>Cooking</h3>
+            <p>A real-world walkthrough from start to finish, with troubleshooting and the pitfalls worth knowing.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc-number">05</span>
+          <div>
+            <h3>Glossary</h3>
+            <p>The EPUB vocabulary you need — package document, manifest, spine, OPF, NCX — without the mystery.</p>
+          </div>
+        </li>
+        <li>
+          <span class="toc-number">06</span>
+          <div>
+            <h3>Index</h3>
+            <p>An alphabetical lookup for when you remember the concept but not the tag.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band" id="licensing">
+    <div class="wrap">
+      <p class="section-label">Licensing</p>
+      <h2>Build freely. Publish with a licence.</h2>
+      <p class="section-intro">Lea is open to inspect, clone, and improve. The licence is about publication, not experimentation — and it never charges per book.</p>
+
+      <div class="license-grid">
+        <article class="license-card">
+          <span class="license-num">01</span>
+          <h3>Clone and contribute</h3>
+          <p>The repository is public. Read the source, run it, open issues, and send changes. Contributions are welcome.</p>
+        </article>
+        <article class="license-card">
+          <span class="license-num">02</span>
+          <h3>Build without limits</h3>
+          <p>Produce as many EPUBs as you like — including a whole season in advance. No per-title fee, no build quota.</p>
+        </article>
+        <article class="license-card">
+          <span class="license-num">03</span>
+          <h3>Publish annually</h3>
+          <p>When a finished book goes out, one annual licence covers unlimited publications. Renewals cost less in year two and year three onwards.</p>
+        </article>
+      </div>
+
+      <div class="license-price">
+        <div>
+          <span class="chip">Planned annual licence</span>
+          <p>One licence covers <strong>unlimited publications</strong> — including a batch prepared in advance.</p>
+        </div>
+        <div class="price-list" role="list" aria-label="Indicative licence prices">
+          <div class="price-item" role="listitem"><strong>€99</strong><span>year one</span></div>
+          <div class="price-item" role="listitem"><strong>€79</strong><span>year two</span></div>
+          <div class="price-item" role="listitem"><strong>€69</strong><span>year three+</span></div>
+        </div>
+      </div>
+      <p class="license-fine">Indicative pricing. The publication licence is being finalised; until it takes effect, the repository’s <a href="https://github.com/SimStim/Lea/blob/main/LICENSE.md">current licence terms</a> apply.</p>
+    </div>
+  </section>
+
+  <section class="section" id="fit">
+    <div class="wrap">
+      <p class="section-label">Who it is for</p>
+      <h2>Honest about fit.</h2>
+      <p class="section-intro">Lea is a production tool for people who publish repeatedly. If that is not your situation, the book will still be useful — but the tool may not be the point.</p>
+
+      <div class="fit-grid">
+        <div class="fit-card good">
+          <h3>A good fit if…</h3>
+          <ul>
+            <li>You run a small press, imprint, or recurring catalogue and rebuild books more than once.</li>
+            <li>You publish anthologies or omnibuses with per-text authors, rights, and blurbs.</li>
+            <li>You maintain a series with volume numbers and an ISSN.</li>
+            <li>You are comfortable with XML, a terminal, and version control.</li>
+            <li>You want the source, the production log, and the output to be inspectable.</li>
+          </ul>
+        </div>
+        <div class="fit-card not">
+          <h3>Not the tool for…</h3>
+          <ul>
+            <li>A word-processor workflow. Lea has no editor; it is a compiler.</li>
+            <li>A hosted service or one-click GUI. It runs locally, on your files.</li>
+            <li>Replacing editorial work. Sigil and human editors still do the meaning.</li>
+            <li>Page layout and visual design inside the tool itself.</li>
+            <li>Anyone unwilling to install PHP 8.5+ and Composer.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section get" id="get">
+    <div class="wrap">
+      <div class="get-card">
+        <div>
+          <p class="section-label">Get the book</p>
+          <h2>The edition is being finalized.</h2>
+          <p>Effortless EPUBs will be available as an EPUB. Retail links will appear here when the edition is published — no countdowns, no launch gimmicks.</p>
+          <div class="store-links">
+            <!-- TODO: replace with the Amazon product URL when published. -->
+            <span class="store">Amazon <small>coming soon</small></span>
+            <!-- TODO: add Kobo, Apple Books, direct sale, etc. if applicable. -->
+            <span class="store">Other retailers <small>to be announced</small></span>
+          </div>
+          <p>Questions about the book or about Lea? Write to <a href="mailto:originals@logophilia.eu">originals@logophilia.eu</a>.</p>
+          <!-- TODO: when the EPUB check app exists, replace this note with a link to its subdomain. -->
+          <p class="tools-note">A companion EPUB check web app is in development and will live on its own subdomain.</p>
+        </div>
+        <aside class="get-aside">
+          <h3>The software is already public</h3>
+          <p>Lea is on GitHub and runs without a licence key. Clone it, build with it, and contribute; publishing is what the annual licence covers. <a href="#licensing">Read how licensing works</a>.</p>
+          <a class="btn btn-primary" href="https://github.com/SimStim/Lea">
+            Visit the repository
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="footer-brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+              <path d="M7 14h24l12 4.5L31 23H7z"/>
+              <path d="M18 23v6.5h-4.5L9 37h12v3H12v3h24v-3H24v-3h12l-4.5-7.5H27V23"/>
+            </svg>
+          </span>
+          Effortless EPUBs
+        </a>
+        <p class="footer-about">A working manual for Lea, the EPUB Anvil. Published by Logophilia — a publishing house and supportive community for authors and readers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#the-book">The book</a></li>
+          <li><a href="#why-lea">Why Lea</a></li>
+          <li><a href="#inside">Contents</a></li>
+          <li><a href="#licensing">Licensing</a></li>
+          <li><a href="https://github.com/SimStim/Lea">Lea on GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Elsewhere</h4>
+        <ul>
+          <li><a href="https://logophilia.eu">Logophilia</a></li>
+          <li><a href="mailto:originals@logophilia.eu">Contact</a></li>
+          <li><a href="https://github.com/SimStim/Lea/blob/main/LICENSE.md">Licence</a></li>
+          <li><span class="disabled" aria-disabled="true">EPUB Check<em>soon</em></span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Logophilia OÜ. All content © Eduard Pech unless noted otherwise.</span>
+      <span>Effortless EPUBs · effortless-epubs.top</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var toggle = document.getElementById("theme-toggle");
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var media = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function storedPreference() {
+    try {
+      return localStorage.getItem("appearance");
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function updateThemeUI() {
+    var isDark = root.classList.contains("dark");
+    if (meta) meta.setAttribute("content", isDark ? "#1b2a40" : "#fdfbf6");
+    if (toggle) {
+      var label = isDark ? "Switch to light appearance" : "Switch to dark appearance";
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
+    }
+  }
+
+  updateThemeUI();
+
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var isDark = root.classList.toggle("dark");
+      try {
+        localStorage.setItem("appearance", isDark ? "dark" : "light");
+      } catch (error) {}
+      updateThemeUI();
+    });
+  }
+
+  media.addEventListener("change", function (event) {
+    if (storedPreference() === null) {
+      root.classList.toggle("dark", event.matches);
+      updateThemeUI();
+    }
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      var text = button.getAttribute('data-copy');
+      var done = function () {
+        button.textContent = 'Copied';
+        setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { button.textContent = 'Select manually'; });
+      } else {
+        button.textContent = 'Select manually';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
